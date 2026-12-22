@@ -55,6 +55,5 @@ print(conn.execute("DESCRIBE yellow_taxi").fetchdf())
 # Close database connection
 conn.close()
 
-# Display database location
+# Display completion message without the local file path
 print("\nDatabase created successfully.")
-print("Database location:", db_path)
