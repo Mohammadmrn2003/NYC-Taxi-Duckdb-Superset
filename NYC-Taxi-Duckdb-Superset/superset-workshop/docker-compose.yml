@@ -16,26 +16,24 @@ services:
       - SUPERSET_WEBSERVER_PORT=8088
 
     volumes:
-      # ذخیره دائمی اطلاعات Superset
+      # Persistent Superset storage
       - superset_home:/app/superset_home:z
 
-      # اتصال تنظیمات Superset
+      # Superset configuration
       - ./superset_config.py:/app/pythonpath/superset_config.py
 
-      # اتصال فایل دیتابیس DuckDB
-      - "C:/Users/Mohammad Mahdi/Desktop/DataScience & AI/CoursesDatascience/others/4_Big Data/MohammadMahdiRezaiianBigDataProject/data:/data"
-
-      # اتصال فایل‌های Parquet از همان پوشه data
-      - "C:/Users/Mohammad Mahdi/Desktop/DataScience & AI/CoursesDatascience/others/4_Big Data/MohammadMahdiRezaiianBigDataProject/data:/app/parquet:ro"
+      # DuckDB database and Parquet files
+      - ./data:/data
+      - ./data:/app/parquet:ro
 
     networks:
       - redpanda_network
 
 volumes:
-  # Volume دائمی Superset
+  # Persistent Superset volume
   superset_home:
 
 networks:
-  # شبکه Docker
+  # Docker network
   redpanda_network:
     name: ut_network
