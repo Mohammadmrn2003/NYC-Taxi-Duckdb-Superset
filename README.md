@@ -473,7 +473,7 @@ Screenshots of the completed dashboards are stored in the `Dashboard/` directory
 
 ### Dashboard 1
 
-![Dashboard 1](Dashboard/Dashboard_1.png)
+![Dashboard 1](NYC-Taxi-Duckdb-Superset/Dashboard/Dashboard_1.png)
 
 **Figure 1: Dashboard 1**
 
@@ -481,7 +481,7 @@ The first dashboard provides an overview of key taxi trip indicators and analyti
 
 ### Dashboard 2
 
-![Dashboard 2](Dashboard/Dashboard_2.png)
+![Dashboard 2](NYC-Taxi-Duckdb-Superset/Dashboard/Dashboard_2.png)
 
 **Figure 2: Dashboard 2**
 
