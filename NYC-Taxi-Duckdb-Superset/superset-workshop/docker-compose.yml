@@ -1,0 +1,41 @@
+
+services:
+  superset:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: superset
+
+    ports:
+      - "8088:8088"
+
+    environment:
+      - SUPERSET_LOAD_EXAMPLES=yes
+      - SQLALCHEMY_DATABASE_URI=sqlite:////app/superset_home/superset.db
+      - SUPERSET_WEBSERVER_PORT=8088
+
+    volumes:
+      # ذخیره دائمی اطلاعات Superset
+      - superset_home:/app/superset_home:z
+
+      # اتصال تنظیمات Superset
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+
+      # اتصال فایل دیتابیس DuckDB
+      - "C:/Users/Mohammad Mahdi/Desktop/DataScience & AI/CoursesDatascience/others/4_Big Data/MohammadMahdiRezaiianBigDataProject/data:/data"
+
+      # اتصال فایل‌های Parquet از همان پوشه data
+      - "C:/Users/Mohammad Mahdi/Desktop/DataScience & AI/CoursesDatascience/others/4_Big Data/MohammadMahdiRezaiianBigDataProject/data:/app/parquet:ro"
+
+    networks:
+      - redpanda_network
+
+volumes:
+  # Volume دائمی Superset
+  superset_home:
+
+networks:
+  # شبکه Docker
+  redpanda_network:
+    name: ut_network

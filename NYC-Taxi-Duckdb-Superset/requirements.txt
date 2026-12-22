@@ -1,0 +1,10 @@
+pandas
+duckdb
+duckdb-cli
+duckdb-engine
+matplotlib
+plotly
+pyarrow
+ipython
+notebook
+jupyter
